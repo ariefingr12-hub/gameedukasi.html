@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPMB Online - UPTD SDN 21 SANGGALEA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #d1d5db;
+            --accent-color: #fbbf24; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* HEADER & LOGO SETTINGS */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-sekolah {
+            width: 110px; 
+            height: auto;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* VISI & MISI SETTINGS */
+        .visi-misi-section {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            text-align: center;
+            border-top: 4px solid var(--accent-color);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .visi-misi-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .visi-misi-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--text-main);
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* GRID LAYOUT */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .main-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        h2.section-title {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card .date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: #e5e7eb;
+            color: #4b5563;
+        }
+
+        /* LOGIN BOX */
+        .login-box {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* FORM PENDAFTARAN */
+        #pendaftaran-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            margin-top: 1rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .form-group .help-text {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        /* UPLOAD BOX */
+        .file-upload-box {
+            border: 2px dashed var(--primary-color);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            background-color: #eff6ff;
+            transition: all 0.3s;
+        }
+
+        .file-upload-box:hover {
+            background-color: #dbeafe;
+        }
+
+        .file-upload-box input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            cursor: pointer;
+            color: var(--primary-color);
+            font-weight: 600;
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid var(--primary-color);
+            margin-top: 0.5rem;
+            transition: background 0.3s;
+        }
+        
+        .file-upload-label:hover {
+            background: var(--bg-color);
+        }
+
+        .upload-section-title {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .back-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--border-color);
+            color: var(--text-main);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="LOGO.jpg" alt="Logo UPTD SDN 21 SANGGALEA" class="logo-sekolah">
+        
+        <h1>SPMB ONLINE</h1>
+        <p>UPTD SDN 21 SANGGALEA – KAB. MAROS</p>
+    </header>
+
+    <div class="container">
+
+        <section id="visi-misi-section" class="visi-misi-section">
+            <h2 class="visi-misi-title">Visi & Misi</h2>
+            <p class="visi-misi-text">"Mewujudkan lulusan yang beriman, berkarakter, kompeten, cinta lingkungan dan budaya lokal, melalui pembelajaran mendalam yang bermakna dan berdaya saing di era digital."</p>
+        </section>
+        
+        <div id="halaman-depan" class="main-grid">
+            <section class="jadwal-section">
+                <h2 class="section-title">Jalur Pendaftaran 2026</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>Jalur Afirmasi</h3>
+                        <span class="date">8 - 9 Juni 2026</span>
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;">Diperuntukkan bagi calon peserta didik dari keluarga ekonomi tidak mampu.</p>
+                        <span class="status">Menunggu Jadwal</span>
+                    </div>
+                    <div class="card">
+                        <h3>Jalur Mutasi</h3>
+                        <span class="date">17 - 18 Juni 2026</span>
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;">Perpindahan tugas orang tua/wali dari luar daerah.</p>
+                        <span class="status">Menunggu Jadwal</span>
+                    </div>
+                    <div class="card">
+                        <h3>Jalur Domisili / Zonasi</h3>
+                        <span class="date">22 - 24 Juni 2026</span>
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;">Berdasarkan wilayah tempat tinggal terdekat dengan sekolah.</p>
+                        <span class="status">Menunggu Jadwal</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="login-section">
+                <div class="login-box">
+                    <h2 class="section-title" style="margin-bottom: 1rem;">Portal Login</h2>
+                    <form id="form-ortu" action="#" method="POST">
+                        <div class="form-group">
+                            <label>Username / NIK</label>
+                            <input type="text" placeholder="Masukkan NIK atau Username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="Masukkan Password" required>
+                        </div>
+                        <button type="button" class="btn-submit" onclick="bukaFormPendaftaran()">Masuk / Daftar Akun</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <section id="pendaftaran-section">
+            <button class="back-btn" onclick="kembaliKeDepan()">← Kembali ke Beranda</button>
+            <h2 class="section-title">Formulir Pendaftaran & Unggah Dokumen</h2>
+            
+            <form action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Lengkap Calon Murid</label>
+                        <input type="text" placeholder="Sesuai Akta Kelahiran" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Jalur Pendaftaran</label>
+                        <select id="jalur-pilihan" onchange="sesuaikanDokumen()" required>
+                            <option value="">-- Pilih Jalur --</option>
+                            <option value="afirmasi">Jalur Afirmasi</option>
+                            <option value="mutasi">Jalur Mutasi</option>
+                            <option value="domisili">Jalur Domisili</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 class="upload-section-title">Dokumen Wajib (Semua Jalur)</h3>
+                <div class="cards-grid">
+                    <div class="form-group">
+                        <label>1. Pas Foto 3x4 Calon Murid</label>
+                        <span class="help-text">Foto bebas rapi atau saat TK. (JPG/PNG, Maks 2MB)</span>
+                        <div class="file-upload-box">
+                            <input type="file" id="foto-murid" accept="image/*">
+                            <label for="foto-murid" class="file-upload-label">Pilih File Foto</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>2. Fotokopi Akta Kelahiran</label>
+                        <span class="help-text">Dikeluarkan oleh pihak berwenang. (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box">
+                            <input type="file" id="akta" accept=".pdf,image/*">
+                            <label for="akta" class="file-upload-label">Pilih File</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>3. Fotokopi Ijazah / SKL</label>
+                        <span class="help-text">Surat Tanda Tamat Belajar TK/RA. (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box">
+                            <input type="file" id="ijazah" accept=".pdf,image/*">
+                            <label for="ijazah" class="file-upload-label">Pilih File</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>4. Fotokopi Kartu Keluarga</label>
+                        <span class="help-text">Scan KK asli yang berlaku. (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box">
+                            <input type="file" id="kk" accept=".pdf,image/*">
+                            <label for="kk" class="file-upload-label">Pilih File</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dokumen-khusus-container" style="display: none;">
+                    <h3 class="upload-section-title" id="judul-dokumen-khusus">Dokumen Khusus</h3>
+                    <div class="cards-grid" id="area-dokumen-khusus">
+                        </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 2rem;">
+                    <button type="submit" class="btn-submit" style="padding: 1rem; font-size: 1.1rem;">Kirim Pendaftaran</button>
+                </div>
+            </form>
+        </section>
+
+    </div>
+
+    <script>
+        function bukaFormPendaftaran() {
+            document.getElementById('halaman-depan').style.display = 'none';
+            document.getElementById('visi-misi-section').style.display = 'none';
+            document.getElementById('pendaftaran-section').style.display = 'block';
+        }
+
+        function kembaliKeDepan() {
+            document.getElementById('pendaftaran-section').style.display = 'none';
+            document.getElementById('visi-misi-section').style.display = 'block';
+            document.getElementById('halaman-depan').style.display = 'grid';
+        }
+
+        function sesuaikanDokumen() {
+            const jalur = document.getElementById('jalur-pilihan').value;
+            const container = document.getElementById('dokumen-khusus-container');
+            const area = document.getElementById('area-dokumen-khusus');
+            const judul = document.getElementById('judul-dokumen-khusus');
+
+            area.innerHTML = ''; 
+
+            if (jalur === "") {
+                container.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'block';
+
+            if (jalur === "afirmasi") {
+                judul.innerText = "Dokumen Khusus Jalur Afirmasi";
+                area.innerHTML = `
+                    <div class="form-group">
+                        <label>1. Bukti Keluarga Tidak Mampu</label>
+                        <span class="help-text">KIP / PKH / KKS. (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box"><input type="file" id="bukti-miskin"><label for="bukti-miskin" class="file-upload-label">Pilih File</label></div>
+                    </div>
+                    <div class="form-group">
+                        <label>2. Surat Pernyataan Orang Tua</label>
+                        <span class="help-text">Bermaterai asli. (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box"><input type="file" id="surat-pernyataan"><label for="surat-pernyataan" class="file-upload-label">Pilih File</label></div>
+                    </div>
+                    <div class="form-group">
+                        <label>3. Surat Keterangan Disabilitas</label>
+                        <span class="help-text">Opsional. (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box"><input type="file" id="surat-disabilitas"><label for="surat-disabilitas" class="file-upload-label">Pilih File</label></div>
+                    </div>
+                `;
+            } 
+            else if (jalur === "mutasi") {
+                judul.innerText = "Dokumen Khusus Jalur Mutasi";
+                area.innerHTML = `
+                    <div class="form-group">
+                        <label>1. Surat Penugasan Kerja</label>
+                        <span class="help-text">Dari instansi/perusahaan. (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box"><input type="file" id="surat-tugas"><label for="surat-tugas" class="file-upload-label">Pilih File</label></div>
+                    </div>
+                    <div class="form-group">
+                        <label>2. Surat Pindah Domisili</label>
+                        <span class="help-text">Dari Dinas Kependudukan. (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box"><input type="file" id="surat-pindah"><label for="surat-pindah" class="file-upload-label">Pilih File</label></div>
+                    </div>
+                `;
+            } 
+            else if (jalur === "domisili") {
+                judul.innerText = "Dokumen Khusus Jalur Domisili";
+                area.innerHTML = `
+                    <div class="form-group">
+                        <label>1. Rekomendasi Psikolog</label>
+                        <span class="help-text">Opsional (Untuk Cerdas Istimewa). (PDF/JPG, Maks 2MB)</span>
+                        <div class="file-upload-box"><input type="file" id="rekomendasi-psikolog"><label for="rekomendasi-psikolog" class="file-upload-label">Pilih File</label></div>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
